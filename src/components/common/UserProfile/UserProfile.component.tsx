@@ -12,6 +12,7 @@ export const Team = {
   web: 'WEB',
   node: 'NODE',
   spring: 'SPRING',
+  server: 'SERVER',
 } as const;
 
 // TODO:(@mango906): 추후 서버에서 내려주는 값에 따라 value값 변경 필요
