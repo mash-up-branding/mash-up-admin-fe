@@ -18,6 +18,7 @@ import Plus from '@/assets/svg/plus-20.svg';
 import { EventCreateRequest } from '@/types';
 import { LocationType, ScheduleFormValues, SchedulePlatformType, ScheduleType } from '@/utils';
 import { useScript } from '@/hooks';
+import { Team } from '@/components/common/UserProfile/UserProfile.component';
 
 const DEFAULT_SESSION: EventCreateRequest = {
   startedAt: '',
@@ -66,9 +67,11 @@ const ScheduleTemplate = () => {
       label: name,
     }));
 
+  const canManageAllPlatforms = position === Team.mashUp || position === Team.branding;
+
   const getTeamSelectOptions = () => {
-    const myTeamOptionObject = generationPlatformOptions.find(({ value }) => value === position);
-    return myTeamOptionObject ? [myTeamOptionObject] : generationPlatformOptions;
+    if (canManageAllPlatforms) return generationPlatformOptions;
+    return generationPlatformOptions.filter(({ value }) => value === position.toUpperCase());
   };
 
   const teamSelectOptions = getTeamSelectOptions();
