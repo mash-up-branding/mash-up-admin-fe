@@ -1,13 +1,15 @@
 import React, { useEffect } from 'react';
 import { useRecoilState, useRecoilValue } from 'recoil';
 
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { Select } from '@/components/common';
 
 import { SelectOption, SelectSize } from '@/components/common/Select/Select.component';
 import { $generationNumber, $generations } from '@/store';
+import { PATH } from '@/constants';
 
 const GenerationSelect = () => {
+  const { pathname } = useLocation();
   const generations = useRecoilValue($generations);
   const [generationNumber, setGenerationNumber] = useRecoilState($generationNumber);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,6 +21,9 @@ const GenerationSelect = () => {
 
   const handleChangeGeneration = (selectedOption: SelectOption) => {
     setGenerationNumber(parseInt(selectedOption.value, 10));
+    if (pathname === PATH.APPLICATION || pathname === PATH.APPLICATION_FORM) {
+      searchParams.delete('team');
+    }
     searchParams.delete('page');
     setSearchParams(searchParams);
   };
