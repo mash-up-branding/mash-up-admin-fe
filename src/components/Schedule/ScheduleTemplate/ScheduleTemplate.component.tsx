@@ -16,7 +16,7 @@ import { SelectOption } from '@/components/common/Select/Select.component';
 import { SessionTemplate } from '../SessionTemplate';
 import Plus from '@/assets/svg/plus-20.svg';
 import { EventCreateRequest } from '@/types';
-import { LocationType, ScheduleFormValues, ScheduleType } from '@/utils';
+import { LocationType, ScheduleFormValues, SchedulePlatformType, ScheduleType } from '@/utils';
 import { useScript } from '@/hooks';
 
 const DEFAULT_SESSION: EventCreateRequest = {
@@ -57,10 +57,14 @@ const ScheduleTemplate = () => {
     (option) => option.value === getValues('generationNumber')?.toString(),
   );
 
-  const generationPlatformOptions = teams.map(({ name }) => ({
-    value: name.toUpperCase(),
-    label: name,
-  }));
+  // 일정 API에서 지원하지 않는 모집 플랫폼 제외
+  // TODO:(@hyoinkang): 일정 API의 Server 플랫폼 지원에 맞춰 호환 처리 추가
+  const generationPlatformOptions = teams
+    .filter(({ name }) => name.toUpperCase() in SchedulePlatformType)
+    .map(({ name }) => ({
+      value: name.toUpperCase(),
+      label: name,
+    }));
 
   const getTeamSelectOptions = () => {
     const myTeamOptionObject = generationPlatformOptions.find(({ value }) => value === position);
