@@ -2,13 +2,14 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import * as Styled from './TeamNavigationTabs.styled';
 
-const TEAMS = ['All', 'Design', 'Android', 'iOS', 'Web', 'Node', 'Spring'];
+const MEMBER_PLATFORMS = ['Design', 'Android', 'iOS', 'Web', 'Node', 'Spring'];
 
 interface TeamNavigationTabsProps {
   allAltText?: string;
+  teams?: string[];
 }
 
-const TeamNavigationTabs = ({ allAltText }: TeamNavigationTabsProps) => {
+const TeamNavigationTabs = ({ allAltText, teams = MEMBER_PLATFORMS }: TeamNavigationTabsProps) => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const handleClickTab = (teamParam: string) => {
@@ -23,14 +24,14 @@ const TeamNavigationTabs = ({ allAltText }: TeamNavigationTabsProps) => {
 
   return (
     <Styled.Tabs>
-      {TEAMS.map((team, index) => {
+      {['All', ...teams].map((team) => {
         const teamParam = team === 'All' ? '' : team.toUpperCase();
         const active =
           team === 'All' ? !searchParams.has('team') : searchParams.get('team') === teamParam;
         const isAllAltText = team === 'All' && !!allAltText;
         return (
           <Styled.Tab
-            key={index}
+            key={team}
             role="link"
             aria-label={`${team} tab`}
             aria-current={active}

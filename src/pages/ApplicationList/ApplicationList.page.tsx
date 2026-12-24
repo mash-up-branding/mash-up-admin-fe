@@ -21,6 +21,7 @@ import { formatDate, uniqArray } from '@/utils';
 import { PATH, SORT_TYPE } from '@/constants';
 import {
   $applications,
+  $teams,
   $teamIdByName,
   ModalKey,
   $modalByStorage,
@@ -52,6 +53,7 @@ const ApplicationList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const teamName = searchParams.get('team');
 
+  const teams = useRecoilValue($teams);
   const teamId = useRecoilValue($teamIdByName(teamName));
   const myTeamName = useRecoilValue($profile)[0];
   const generationNumber = useRecoilValue($generationNumber);
@@ -319,7 +321,7 @@ const ApplicationList = () => {
     <Styled.PageWrapper>
       <Styled.Heading>지원서 내역</Styled.Heading>
       <Styled.StickyContainer>
-        <TeamNavigationTabs />
+        <TeamNavigationTabs teams={teams.map(({ name }) => name)} />
         <SearchOptionBar placeholder="이름, 전화번호 검색" filters={searchOptionBarFilters} />
       </Styled.StickyContainer>
       <Table

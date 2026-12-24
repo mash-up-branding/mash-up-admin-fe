@@ -16,8 +16,9 @@ import { SelectOption } from '@/components/common/Select/Select.component';
 import { SessionTemplate } from '../SessionTemplate';
 import Plus from '@/assets/svg/plus-20.svg';
 import { EventCreateRequest } from '@/types';
-import { LocationType, ScheduleFormValues, ScheduleType } from '@/utils';
+import { LocationType, ScheduleFormValues, SchedulePlatformType, ScheduleType } from '@/utils';
 import { useScript } from '@/hooks';
+import { Team } from '@/components/common/UserProfile/UserProfile.component';
 
 const DEFAULT_SESSION: EventCreateRequest = {
   startedAt: '',
@@ -57,14 +58,20 @@ const ScheduleTemplate = () => {
     (option) => option.value === getValues('generationNumber')?.toString(),
   );
 
-  const generationPlatformOptions = teams.map(({ name }) => ({
-    value: name.toUpperCase(),
-    label: name,
-  }));
+  // 일정 API에서 지원하지 않는 모집 플랫폼 제외
+  // TODO:(@hyoinkang): 일정 API의 Server 플랫폼 지원에 맞춰 호환 처리 추가
+  const generationPlatformOptions = teams
+    .filter(({ name }) => name.toUpperCase() in SchedulePlatformType)
+    .map(({ name }) => ({
+      value: name.toUpperCase(),
+      label: name,
+    }));
+
+  const canManageAllPlatforms = position === Team.mashUp || position === Team.branding;
 
   const getTeamSelectOptions = () => {
-    const myTeamOptionObject = generationPlatformOptions.find(({ value }) => value === position);
-    return myTeamOptionObject ? [myTeamOptionObject] : generationPlatformOptions;
+    if (canManageAllPlatforms) return generationPlatformOptions;
+    return generationPlatformOptions.filter(({ value }) => value === position.toUpperCase());
   };
 
   const teamSelectOptions = getTeamSelectOptions();
