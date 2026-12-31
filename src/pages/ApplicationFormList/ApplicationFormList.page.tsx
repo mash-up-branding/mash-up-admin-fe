@@ -15,7 +15,7 @@ import {
   BottomCTA,
 } from '@/components';
 import { useDirty, usePagination, useToggleState } from '@/hooks';
-import { $applicationForms, $generationNumber, $teamIdByName } from '@/store';
+import { $applicationForms, $generationNumber, $teams, $teamIdByName } from '@/store';
 import { ApplicationFormResponse, Question, ApplicationFormRequest } from '@/types';
 import { PATH, SORT_TYPE } from '@/constants';
 import { formatDate } from '@/utils';
@@ -44,6 +44,7 @@ const ApplicationFormPreview = ({ questions }: { questions: Question[] }) => {
 const ApplicationFormList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const teamName = searchParams.get('team');
+  const teams = useRecoilValue($teams);
   const teamId = useRecoilValue($teamIdByName(teamName));
   const generationNumber = useRecoilValue($generationNumber);
 
@@ -179,7 +180,7 @@ const ApplicationFormList = () => {
     <Styled.PageWrapper>
       <Styled.Heading>지원서 설문지 내역</Styled.Heading>
       <Styled.StickyContainer>
-        <TeamNavigationTabs />
+        <TeamNavigationTabs teams={teams.map(({ name }) => name)} />
         <SearchOptionBar placeholder="지원서 설문지 문서명 검색" />
       </Styled.StickyContainer>
       <Table
